@@ -1,0 +1,101 @@
+/* ── Global reset & design tokens ─────────────────────────────────────────
+   Palette and typography mirror the Travel Gate Loyalty design prototype
+   exactly. Colors are named by role so screens can reference them. */
+
+:root {
+  /* Brand */
+  --tg-teal: #2fb89e;
+  --tg-teal-hover: #279e88;
+  --tg-teal-link-hover: #23917c;
+  --tg-teal-deep: #1e7a69;
+  --tg-orange: #e8825c;
+  --tg-orange-hover: #d66f49;
+  --tg-orange-deep: #b85b33;
+
+  /* Neutrals */
+  --tg-navy: #152530; /* sidebar */
+  --tg-ink: #1a2b33; /* primary text */
+  --tg-muted: #5b6e75;
+  --tg-muted-2: #6b7e85;
+  --tg-muted-3: #4a5c63;
+
+  /* Surfaces */
+  --tg-page: #eef3f1;
+  --tg-card: #ffffff;
+  --tg-table-head: #f6faf8;
+  --tg-teal-soft: #e7f7f3;
+  --tg-teal-soft-2: #f2fbf9;
+  --tg-teal-soft-hover: #d8f1ea;
+  --tg-orange-soft: #fcefe8;
+  --tg-orange-soft-2: #fdf5f1;
+  --tg-orange-soft-hover: #f9e3d7;
+
+  /* Borders */
+  --tg-border: #e4ebe8;
+  --tg-border-2: #dce5e1;
+  --tg-border-teal: #bfe8de;
+  --tg-border-orange: #f2cdbb;
+  --tg-row-border: #eef2f0;
+
+  /* Feedback */
+  --tg-error: #c0472c;
+
+  /* Chip / neutral button */
+  --tg-chip: #f1f6f4;
+  --tg-chip-hover: #e4eeea;
+  --tg-chip-hover-2: #e9efed;
+
+  --tg-shadow-card: 0 1px 3px rgba(21, 37, 48, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--tg-page);
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--tg-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--tg-teal);
+}
+a:hover {
+  color: var(--tg-teal-link-hover);
+}
+
+button {
+  font-family: inherit;
+}
+
+@keyframes tg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

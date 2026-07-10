@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="image-slot.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; background: linear-gradient(180deg,#E4F1EC 0%,#EEF3F1 240px,#EEF3F1 100%); background-attachment: fixed; }
+    body { font-family: 'IBM Plex Sans Arabic', 'Helvetica Neue', Arial, sans-serif; }
+    a { color: #2FB89E; }
+    a:hover { color: #23917C; }
+    @keyframes tg-pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</helmet>
+<div dir="{{ dir }}" style="min-height:100vh;color:#1A2B33;font-size:15px;line-height:1.6;display:flex;flex-direction:column;align-items:center;padding:0 16px 40px;box-sizing:border-box">
+
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Login" style="width:100%;max-width:420px;display:flex;flex-direction:column;align-items:stretch;padding-top:48px">
+      <img src="uploads/Logo%2001-03.png" alt="Travel Gate" style="width:184px;height:auto;display:block;margin:0 auto 14px">
+      <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:22px;padding:30px 26px;box-shadow:0 12px 34px rgba(21,37,48,0.10);display:flex;flex-direction:column;gap:18px">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:21px;font-weight:700;letter-spacing:-0.2px">{{ t.loginTitle }}</h1>
+          <div style="color:#5B6E75;font-size:13px">{{ t.loginSub }}</div>
+        </div>
+        <div>
+          <label for="tg-mobile" style="display:block;font-size:13px;font-weight:700;margin-bottom:7px">{{ t.mobileLbl }}</label>
+          <input id="tg-mobile" type="tel" inputMode="tel" autoComplete="tel" value="{{ mobile }}" onChange="{{ onMobile }}" placeholder="05xxxxxxxx" style="width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #DCE5E1;border-radius:12px;font-family:inherit;font-size:16px;color:#1A2B33;background:#FBFDFC;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.22);background:#FFFFFF">
+        </div>
+        <div>
+          <label for="tg-code" style="display:block;font-size:13px;font-weight:700;margin-bottom:7px">{{ t.codeLbl }}</label>
+          <input id="tg-code" type="password" inputMode="numeric" autoComplete="one-time-code" value="{{ code }}" onChange="{{ onCode }}" onKeyDown="{{ onCodeKey }}" style="width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #DCE5E1;border-radius:12px;font-family:inherit;font-size:16px;color:#1A2B33;background:#FBFDFC;outline:none;direction:ltr;text-align:start;letter-spacing:3px" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.22);background:#FFFFFF">
+          <div style="color:#8A9AA0;font-size:12px;margin-top:6px">{{ t.codeHelp }}</div>
+        </div>
+        <sc-if value="{{ loginErr }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="background:#FCEFE8;border:1px solid #F2CDBB;color:#8A4A2E;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600">{{ t.loginErr }}</div>
+        </sc-if>
+        <button onClick="{{ doLogin }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:12px;padding:15px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px rgba(47,184,158,0.35);min-height:48px" style-hover="background:#279E88" style-active="transform:translateY(1px)" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.loginBtn }}</button>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:18px">
+        <button onClick="{{ toggleLang }}" style="background:transparent;border:none;color:#5B6E75;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:10px 16px;border-radius:10px" style-hover="color:#1A2B33;background:#E4EEEA" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ t.langToggle }}</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="My Points" style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px;padding-top:14px">
+
+      <header style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0">
+        <img src="uploads/Logo%2001-03.png" alt="Travel Gate" style="width:96px;height:auto;display:block">
+        <div style="display:flex;gap:8px">
+          <button onClick="{{ toggleLang }}" style="background:#FFFFFF;border:1px solid #DCE5E1;color:#1A2B33;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px" style-hover="background:#E4EEEA" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ t.langToggle }}</button>
+          <button onClick="{{ doLogout }}" style="background:#FFFFFF;border:1px solid #DCE5E1;color:#B85B33;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px" style-hover="background:#FCEFE8" style-focus="outline:2px solid #E8825C;outline-offset:2px">{{ t.signOut }}</button>
+        </div>
+      </header>
+
+      <div style="font-size:22px;font-weight:700;letter-spacing:-0.2px;padding:0 2px">{{ t.hello }} {{ firstName }}</div>
+
+      <div style="position:relative;background:linear-gradient(150deg,#1C3542 0%,#12222D 100%);border-radius:24px;padding:28px 26px;color:#FFFFFF;box-shadow:0 14px 38px rgba(21,37,48,0.30);overflow:hidden">
+        <div style="position:absolute;top:-70px;inset-inline-end:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(63,208,180,0.32) 0%,rgba(63,208,180,0) 70%);pointer-events:none"></div>
+        <div style="position:absolute;bottom:-80px;inset-inline-start:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(232,130,92,0.22) 0%,rgba(232,130,92,0) 70%);pointer-events:none"></div>
+        <div style="position:relative">
+        <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.65)">{{ t.balanceLbl }}</div>
+        <div style="display:flex;align-items:baseline;gap:8px;direction:ltr;unicode-bidi:embed;justify-content:flex-start"><span style="font-size:56px;font-weight:700;color:#3FD0B4;letter-spacing:-1.5px;line-height:1.25">{{ balancePts }}</span><span style="font-size:16px;font-weight:600;color:rgba(255,255,255,0.7)">{{ t.pts }}</span></div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:16px;color:rgba(255,255,255,0.9)">{{ balanceSar }}</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px">
+            <span style="color:rgba(255,255,255,0.6)">{{ t.expiryLbl }}</span>
+            <span style="font-weight:700;color:#F09B77">{{ expiryDate }}</span>
+          </div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.7">{{ t.expiryNote }}</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.55)">{{ t.minNote }}</div>
+        </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px">
+          <div style="font-size:17px;font-weight:700">{{ t.offersTitle }}</div>
+          <a href="{{ offersUrl }}" target="_blank" rel="noopener" style="color:#1E7A69;font-size:13px;font-weight:700;text-decoration:none;padding:8px 4px" style-hover="color:#2FB89E;text-decoration:underline">{{ t.offersMore }}</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          <div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #E4EBE8">
+            <image-slot id="tg-offer-1" shape="rect" placeholder="{{ t.offerPh1 }}"></image-slot>
+          </div>
+          <div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #E4EBE8">
+            <image-slot id="tg-offer-2" shape="rect" placeholder="{{ t.offerPh2 }}"></image-slot>
+          </div>
+        </div>
+        <a href="{{ offersUrl }}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#FFFFFF;border:1.5px solid #2FB89E;color:#1E7A69;border-radius:12px;padding:13px;font-size:15px;font-weight:700;text-decoration:none;min-height:22px" style-hover="background:#E7F7F3;color:#1E7A69" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ t.offersBtn }}</a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:17px;font-weight:700;padding:0 2px">{{ t.activityTitle }}</div>
+        <sc-if value="{{ hasTx }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(21,37,48,0.05)">
+            <sc-for list="{{ txRows }}" as="x" hint-placeholder-count="4">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #EEF2F0">
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span style="background:{{ x.typeBg }};color:{{ x.typeColor }};font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px">{{ x.typeLabel }}</span>
+                    <span style="color:#8A9AA0;font-size:12px">{{ x.date }}</span>
+                  </div>
+                  <div style="color:#5B6E75;font-size:12px;margin-top:5px">{{ x.detail }}</div>
+                </div>
+                <div style="text-align:end;flex-shrink:0">
+                  <div style="font-size:17px;font-weight:700;color:{{ x.ptsColor }};direction:ltr;unicode-bidi:embed">{{ x.pts }}</div>
+                  <div style="color:#8A9AA0;font-size:11px">{{ t.balanceAfter }} {{ x.after }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noTx }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFFFFF;border:1.5px dashed #C9D4D0;border-radius:16px;padding:32px 22px;text-align:center;color:#5B6E75;font-size:14px;line-height:1.8">{{ t.emptyTx }}</div>
+        </sc-if>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(21,37,48,0.05)">
+        <button onClick="{{ toggleTerms }}" aria-expanded="{{ termsOpen }}" style="display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:none;padding:16px 20px;font-family:inherit;font-size:15px;font-weight:700;color:#1A2B33;cursor:pointer;min-height:48px" style-hover="background:#F6FAF8" style-focus="outline:2px solid #2FB89E;outline-offset:-2px">
+          <span>{{ t.termsTitle }}</span>
+          <span style="color:#2FB89E;font-size:13px">{{ termsChevron }}</span>
+        </button>
+        <sc-if value="{{ termsOpen }}" hint-placeholder-val="{{ false }}">
+          <div dir="rtl" style="padding:4px 20px 22px;text-align:right;line-height:2;border-top:1px solid #EEF2F0">
+            <h3 style="margin:14px 0 8px;font-size:14px;color:#1E7A69">أحكام البرنامج</h3>
+            <ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4A5C63">
+              <li>قيمة النقطة: 1 نقطة = 1 ريال سعودي عند الاستبدال.</li>
+              <li>الكسب: 3 نقاط لكل 100 ريال سعودي (3%) على الباقات والفنادق والبرامج السياحية فقط.</li>
+              <li>رحلات الطيران لا تكسب أي نقاط.</li>
+              <li>تُحتسب النقاط على قيمة الحجز قبل الضرائب والرسوم.</li>
+              <li>الحد الأدنى للاستبدال: 100 نقطة.</li>
+              <li>الحجز المدفوع بالنقاط لا يكسب نقاطاً جديدة.</li>
+              <li>تنتهي صلاحية النقاط بعد 24 شهراً من عدم النشاط، وأي عملية كسب أو استبدال تجدّد صلاحية كامل الرصيد.</li>
+            </ul>
+            <h3 style="margin:16px 0 8px;font-size:14px;color:#1E7A69">شروط وأحكام إضافية</h3>
+            <ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4A5C63">
+              <li>الحد الأقصى للنقاط المكتسبة هو 10,000 نقطة لكل حجز.</li>
+              <li>يمكنك الحصول على النقاط عن طريق اختيار العرض عند الدفع ولا يمكن دمجها مع أي عرض آخر أو كود خصم؛ حيث يُسمح باختيار عرض واحد فقط.</li>
+              <li>يتم احتساب النقاط المكتسبة بناءً على إجمالي مبلغ الحجز، باستثناء أي إضافات وضريبة المدينة وضريبة القيمة المضافة (إن وجدت).</li>
+              <li>بالنسبة لحجوزات الإقامة، لا يمكن استبدال النقاط على باقات العطلات، أو على خيار الدفع لاحقاً.</li>
+              <li>العرض متوفر لخيار الدفع المباشر فقط (لا يشمل خيار الدفع في مكان الإقامة).</li>
+              <li>تحتفظ الشركة بالحق في تغيير أو إلغاء هذا العرض وفقاً لتقديرها المطلق.</li>
+              <li>العرض غير صالح لوكلاء / وكالات السفر. في حال تم تحديد والتعرّف على أي إساءة استخدام، سيتم إلغاء الحجوزات دون إشعار مسبق.</li>
+              <li>تطبّق شروط وأحكام أخرى خاصّة برحلات الطيران، الإقامة، الأنشطة والمحفظة.</li>
+            </ul>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="text-align:center;color:#8A9AA0;font-size:12px;padding-top:6px">{{ t.footer }}</div>
+    </section>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;offersUrl&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://travelgateksa.com/ar/exclusive-offers&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Offers&quot;, &quot;description&quot;: &quot;Where 'see more offers' links to&quot; },
+  &quot;minRedeem&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 100, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 1000, &quot;section&quot;: &quot;Business rules&quot;, &quot;description&quot;: &quot;Minimum points per redemption&quot; }
+}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let sess = {};
+    try { sess = JSON.parse(localStorage.getItem('tg-portal-v1') || '{}') || {}; } catch (e) { sess = {}; }
+    this.state = {
+      lang: sess.lang || 'ar',
+      custId: sess.custId || null,
+      mobile: '', code: '', err: false,
+      termsOpen: false,
+      store: this.readStore()
+    };
+  }
+
+  readStore() {
+    try { return JSON.parse(localStorage.getItem('tg-loyalty-v1') || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  componentDidMount() {
+    const st = this.readStore();
+    let changed = false;
+    (st.customers || []).forEach(c => {
+      if (!c.accessCode) { c.accessCode = String(Math.floor(100000 + Math.random() * 900000)); changed = true; }
+    });
+    if (changed) { try { localStorage.setItem('tg-loyalty-v1', JSON.stringify(st)); } catch (e) {} }
+    this.setState({ store: st });
+  }
+
+  saveSess() {
+    try { localStorage.setItem('tg-portal-v1', JSON.stringify({ lang: this.state.lang, custId: this.state.custId })); } catch (e) {}
+  }
+
+  norm(v) {
+    let d = String(v || '').replace(/\D/g, '');
+    if (d.indexOf('00966') === 0) d = d.slice(5);
+    if (d.indexOf('966') === 0) d = d.slice(3);
+    if (d.indexOf('5') === 0 && d.length === 9) d = '0' + d;
+    return d;
+  }
+
+  minRedeem() { return this.props.minRedeem ?? 100; }
+
+  tr() {
+    const min = (this.minRedeem()).toLocaleString('en-US');
+    const T = {
+      ar: {
+        langToggle: 'English', signOut: 'تسجيل الخروج', hello: 'أهلاً،',
+        loginTitle: 'نقاط ترفل جيت', loginSub: 'سجّل الدخول لعرض رصيد نقاطك وعملياتك.',
+        mobileLbl: 'رقم الجوال', codeLbl: 'رمز الدخول',
+        codeHelp: 'رمز الدخول تحصل عليه من فريق ترفل جيت عند التسجيل في البرنامج.',
+        loginBtn: 'عرض نقاطي',
+        loginErr: 'رقم الجوال أو رمز الدخول غير صحيح. تأكد منهما وحاول مرة أخرى، أو تواصل مع فريقنا.',
+        balanceLbl: 'رصيدك الحالي',
+        pts: 'نقطة', sar: 'ر.س',
+        expiryLbl: 'تاريخ انتهاء النقاط',
+        expiryNote: 'أي حجز جديد أو استبدال يمدّد صلاحية جميع نقاطك 24 شهراً إضافية.',
+        minNote: 'الحد الأدنى للاستبدال ' + min + ' نقطة.',
+        offersTitle: 'عروض حصرية', offersMore: 'رؤية المزيد', offersBtn: 'تصفّح جميع العروض',
+        offerPh1: 'صورة العرض الأول', offerPh2: 'صورة العرض الثاني',
+        activityTitle: 'عملياتك',
+        earn: 'كسب', redeem: 'استبدال', balanceAfter: 'الرصيد:',
+        emptyTx: 'رصيدك بانتظار أول مغامرة! ستظهر نقاطك هنا بعد أول حجز مؤهل — باقة، فندق، أو برنامج سياحي.',
+        booking: 'حجز', redeemDetail: 'استبدال نقاط من الرصيد',
+        termsTitle: 'الشروط والأحكام',
+        footer: 'ترفل جيت للسفر والسياحة'
+      },
+      en: {
+        langToggle: 'العربية', signOut: 'Sign out', hello: 'Hello,',
+        loginTitle: 'Travel Gate Points', loginSub: 'Sign in to view your points balance and activity.',
+        mobileLbl: 'Mobile number', codeLbl: 'Access code',
+        codeHelp: 'You receive your access code from the Travel Gate team when you join the program.',
+        loginBtn: 'View my points',
+        loginErr: 'The mobile number or code is incorrect. Please check both and try again, or contact our team.',
+        balanceLbl: 'Your current balance',
+        pts: 'points', sar: 'SAR',
+        expiryLbl: 'Points expiry date',
+        expiryNote: 'Any new booking or redemption extends all your points by another 24 months.',
+        minNote: 'Minimum redemption is ' + min + ' points.',
+        offersTitle: 'Exclusive offers', offersMore: 'See more', offersBtn: 'Browse all offers',
+        offerPh1: 'First offer image', offerPh2: 'Second offer image',
+        activityTitle: 'Your activity',
+        earn: 'Earned', redeem: 'Redeemed', balanceAfter: 'Balance:',
+        emptyTx: 'Your balance is waiting for its first adventure! Points will appear here after your first qualifying booking — a package, hotel, or tour program.',
+        booking: 'Booking', redeemDetail: 'Points redeemed from balance',
+        termsTitle: 'Terms & conditions',
+        footer: 'Travel Gate for Travel & Tourism'
+      }
+    };
+    return T[this.state.lang] || T.ar;
+  }
+
+  fmtNum(n) { return (Number(n) || 0).toLocaleString('en-US'); }
+  fmtDate(d) {
+    if (!d) return '\u2014';
+    try {
+      return new Intl.DateTimeFormat(this.state.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d));
+    } catch (e) { return new Date(d).toLocaleDateString(); }
+  }
+
+  login() {
+    const st = this.readStore();
+    const m = this.norm(this.state.mobile);
+    const code = this.state.code.trim();
+    const c = (st.customers || []).find(x => x.mobile === m && code && String(x.accessCode) === code);
+    if (!c) { this.setState({ err: true, code: '' }); return; }
+    this.setState({ custId: c.id, store: st, mobile: '', code: '', err: false }, () => this.saveSess());
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  logout() {
+    this.setState({ custId: null, mobile: '', code: '', err: false, termsOpen: false }, () => this.saveSess());
+  }
+
+  renderVals() {
+    const s = this.state; const t = this.tr();
+    const isAr = s.lang === 'ar';
+    const customers = s.store.customers || [];
+    const cust = s.custId ? (customers.find(c => c.id === s.custId) || null) : null;
+
+    let txRows = []; let expiryDate = '\u2014';
+    if (cust) {
+      const ex = new Date(cust.lastActivity); ex.setMonth(ex.getMonth() + 24);
+      expiryDate = this.fmtDate(ex);
+      txRows = (s.store.transactions || [])
+        .filter(x => x.customerId === cust.id)
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .map(x => {
+          const earn = x.type === 'earn';
+          return {
+            date: this.fmtDate(x.date),
+            typeLabel: earn ? t.earn : t.redeem,
+            typeBg: earn ? 'rgba(47,184,158,0.14)' : 'rgba(232,130,92,0.16)',
+            typeColor: earn ? '#1E7A69' : '#B85B33',
+            detail: earn ? (t.booking + ' ' + (x.ref || '') + ' \u00B7 ' + this.fmtNum(x.value) + ' ' + t.sar) : t.redeemDetail,
+            pts: (x.points > 0 ? '+' : '\u2212') + this.fmtNum(Math.abs(x.points)),
+            ptsColor: x.points > 0 ? '#1E7A69' : '#B85B33',
+            after: this.fmtNum(x.after)
+          };
+        });
+    }
+
+    return {
+      t, dir: isAr ? 'rtl' : 'ltr',
+      isLogin: !cust, isAccount: !!cust,
+      toggleLang: () => this.setState({ lang: isAr ? 'en' : 'ar' }, () => this.saveSess()),
+
+      mobile: s.mobile,
+      onMobile: ev => this.setState({ mobile: ev.target.value, err: false }),
+      code: s.code,
+      onCode: ev => this.setState({ code: ev.target.value, err: false }),
+      onCodeKey: ev => { if (ev.key === 'Enter') this.login(); },
+      loginErr: s.err,
+      doLogin: () => this.login(),
+      doLogout: () => this.logout(),
+
+      firstName: cust ? (cust.name.trim().split(/\s+/)[0] || '') : '',
+      balancePts: cust ? this.fmtNum(cust.balance) : '',
+      balanceSar: cust ? ('= ' + this.fmtNum(cust.balance) + ' ' + t.sar) : '',
+      expiryDate,
+
+      offersUrl: this.props.offersUrl ?? 'https://travelgateksa.com/ar/exclusive-offers',
+
+      txRows,
+      hasTx: txRows.length > 0,
+      noTx: !!cust && txRows.length === 0,
+
+      termsOpen: s.termsOpen,
+      termsChevron: s.termsOpen ? '\u25B2' : '\u25BC',
+      toggleTerms: () => this.setState({ termsOpen: !s.termsOpen })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #EEF3F1; }
+    body { font-family: 'IBM Plex Sans Arabic', 'Helvetica Neue', Arial, sans-serif; }
+    a { color: #2FB89E; }
+    a:hover { color: #23917C; }
+    @keyframes tg-pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+<div dir="{{ dir }}" style="display:flex;min-height:100vh;color:#1A2B33;font-size:14px;line-height:1.5;align-items:stretch">
+
+  <aside style="width:252px;flex-shrink:0;background:#152530;display:flex;flex-direction:column;gap:3px;padding:26px 14px 18px;box-sizing:border-box;position:sticky;top:0;height:100vh;overflow-y:auto">
+    <div style="display:flex;justify-content:center;padding:2px 0 6px">
+      <img src="uploads/Logo%2001-03.png" alt="Travel Gate" style="width:148px;height:auto;display:block">
+    </div>
+    <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.45);padding:0 12px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:16px">{{ t.appSub }}</div>
+    <sc-for list="{{ navItems }}" as="ni" hint-placeholder-count="6">
+      <button onClick="{{ ni.go }}" style="display:block;width:100%;text-align:start;background:{{ ni.bg }};color:{{ ni.color }};font-weight:{{ ni.weight }};border:none;border-radius:10px;padding:11px 14px;font-family:inherit;font-size:14px;cursor:pointer;transition:background 0.15s" style-hover="background:rgba(47,184,158,0.22)" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ ni.label }}</button>
+    </sc-for>
+    <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.4);padding:10px 12px">{{ t.footerNote }}</div>
+  </aside>
+
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 32px;background:#FFFFFF;border-bottom:1px solid #E4EBE8;position:sticky;top:0;z-index:10">
+      <h1 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.2px">{{ pageTitle }}</h1>
+      <button onClick="{{ toggleLang }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:999px;padding:8px 18px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#E4EEEA" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ t.langToggle }}</button>
+    </header>
+
+    <div style="padding:28px 32px 48px;display:flex;flex-direction:column;gap:22px;max-width:1140px;width:100%;box-sizing:border-box">
+
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+        <section data-screen-label="Dashboard" style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+              <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:20px 22px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:9px;height:9px;border-radius:3px;background:{{ k.color }};display:inline-block;flex-shrink:0"></span><span style="font-size:12px;font-weight:600;color:#6B7E85">{{ k.label }}</span></div>
+                <div style="font-size:30px;font-weight:700;color:{{ k.color }};letter-spacing:-0.5px;line-height:1.2">{{ k.value }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+            <button onClick="{{ goRegister }}" style="text-align:start;background:#E7F7F3;border:1px solid #BFE8DE;border-radius:14px;padding:18px 20px;font-family:inherit;cursor:pointer;transition:background 0.15s" style-hover="background:#D8F1EA" style-focus="outline:2px solid #2FB89E;outline-offset:2px">
+              <div style="font-size:15px;font-weight:700;color:#1E7A69;margin-bottom:3px">{{ t.registerBtn }}</div>
+              <div style="font-size:12px;color:#5B6E75">{{ t.qRegDesc }}</div>
+            </button>
+            <button onClick="{{ goEarn }}" style="text-align:start;background:#E7F7F3;border:1px solid #BFE8DE;border-radius:14px;padding:18px 20px;font-family:inherit;cursor:pointer;transition:background 0.15s" style-hover="background:#D8F1EA" style-focus="outline:2px solid #2FB89E;outline-offset:2px">
+              <div style="font-size:15px;font-weight:700;color:#1E7A69;margin-bottom:3px">{{ t.addBtn }}</div>
+              <div style="font-size:12px;color:#5B6E75">{{ t.qEarnDesc }}</div>
+            </button>
+            <button onClick="{{ goRedeem }}" style="text-align:start;background:#FCEFE8;border:1px solid #F2CDBB;border-radius:14px;padding:18px 20px;font-family:inherit;cursor:pointer;transition:background 0.15s" style-hover="background:#F9E3D7" style-focus="outline:2px solid #E8825C;outline-offset:2px">
+              <div style="font-size:15px;font-weight:700;color:#B85B33;margin-bottom:3px">{{ t.redeemBtn }}</div>
+              <div style="font-size:12px;color:#5B6E75">{{ t.qRedeemDesc }}</div>
+            </button>
+          </div>
+
+          <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);overflow:hidden">
+            <div style="font-size:15px;font-weight:700;padding:18px 22px 14px">{{ t.recent }}</div>
+            <sc-if value="{{ hasRecent }}" hint-placeholder-val="{{ false }}">
+              <div style="overflow-x:auto;padding-top:8px">
+                <table style="width:100%;border-collapse:collapse;font-size:13px">
+                  <thead>
+                    <tr>
+                      <th style="text-align:start;padding:10px 20px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hDate }}</th>
+                      <th style="text-align:start;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hCustomer }}</th>
+                      <th style="text-align:start;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hType }}</th>
+                      <th style="text-align:start;padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hRef }}</th>
+                      <th style="text-align:start;padding:10px 20px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hPoints }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <sc-for list="{{ recentTx }}" as="x" hint-placeholder-count="4">
+                      <tr onClick="{{ x.open }}" style="cursor:pointer" style-hover="background:#F4FAF8">
+                        <td style="padding:10px 20px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75">{{ x.date }}</td>
+                        <td style="padding:10px 14px;border-bottom:1px solid #EEF2F0;white-space:nowrap;font-weight:600">{{ x.cust }}</td>
+                        <td style="padding:10px 14px;border-bottom:1px solid #EEF2F0;white-space:nowrap"><span style="background:{{ x.typeBg }};color:{{ x.typeColor }};font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px">{{ x.typeLabel }}</span></td>
+                        <td style="padding:10px 14px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75"><span style="direction:ltr;unicode-bidi:embed">{{ x.ref }}</span></td>
+                        <td style="padding:10px 20px;border-bottom:1px solid #EEF2F0;white-space:nowrap"><span style="font-weight:700;color:{{ x.ptsColor }};direction:ltr;unicode-bidi:embed">{{ x.pts }}</span></td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noRecent }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:20px;color:#5B6E75;font-size:13px">{{ t.noTx }}</div>
+            </sc-if>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Customers" style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+            <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="{{ t.searchPh }}" style="flex:1;min-width:220px;max-width:420px;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+            <button onClick="{{ goRegister }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.registerBtn }}</button>
+          </div>
+
+          <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);overflow:hidden">
+              <div style="overflow-x:auto">
+                <table style="width:100%;border-collapse:collapse;font-size:13px">
+                  <thead>
+                    <tr>
+                      <sc-for list="{{ custHeaders }}" as="h" hint-placeholder-count="5">
+                        <th onClick="{{ h.click }}" style="text-align:start;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap;cursor:pointer;user-select:none" style-hover="color:#1A2B33">{{ h.label }} {{ h.ind }}</th>
+                      </sc-for>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <sc-for list="{{ custRows }}" as="c" hint-placeholder-count="5">
+                      <tr onClick="{{ c.open }}" style="cursor:pointer" style-hover="background:#F4FAF8">
+                        <td style="padding:12px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;font-weight:600;color:#1E7A69">{{ c.name }}</td>
+                        <td style="padding:12px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap"><span style="direction:ltr;unicode-bidi:embed">{{ c.mobile }}</span></td>
+                        <td style="padding:12px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;font-weight:700">{{ c.balance }}</td>
+                        <td style="padding:12px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75">{{ c.last }}</td>
+                        <td style="padding:12px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75">{{ c.expiry }}</td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ noCustomers }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border:1px dashed #C9D4D0;border-radius:12px;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+              <div style="color:#5B6E75;max-width:380px">{{ t.emptyCustomers }}</div>
+              <button onClick="{{ goRegister }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.registerBtn }}</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:24px 20px;color:#5B6E75;text-align:center">{{ t.noResults }}</div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Customer Profile" style="display:flex;flex-direction:column;gap:16px">
+          <sc-if value="{{ profileMissing }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:30px;display:flex;flex-direction:column;align-items:center;gap:14px">
+              <div style="color:#5B6E75">{{ t.notFound }}</div>
+              <button onClick="{{ goCustomers }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#E9EFED">{{ t.backToCustomers }}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ profileFound }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:16px;min-width:240px">
+                <div style="width:54px;height:54px;border-radius:50%;background:#2FB89E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex-shrink:0">{{ pInitial }}</div>
+                <div>
+                <div style="font-size:20px;font-weight:700;margin-bottom:2px">{{ pName }}</div>
+                <div style="color:#5B6E75;font-size:13px"><span style="direction:ltr;unicode-bidi:embed">{{ pMobile }}</span> · {{ pEmail }}</div>
+                <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.registeredLbl }}: {{ pRegistered }}</div>
+                <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.codeLbl }}: <span style="direction:ltr;unicode-bidi:embed;font-weight:700;color:#1E7A69;letter-spacing:1px">{{ pCode }}</span></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button onClick="{{ goEarnHere }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.addBtn }}</button>
+                <button onClick="{{ goRedeemHere }}" style="background:#E8825C;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(232,130,92,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#D66F49" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.redeemBtn }}</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+              <sc-for list="{{ pStats }}" as="k" hint-placeholder-count="4">
+                <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:14px 18px">
+                  <div style="font-size:12px;font-weight:600;color:#5B6E75;margin-bottom:4px">{{ k.label }}</div>
+                  <div style="font-size:22px;font-weight:700;color:{{ k.color }}">{{ k.value }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);overflow:hidden">
+              <div style="font-size:15px;font-weight:700;padding:18px 22px 14px">{{ t.history }}</div>
+              <sc-if value="{{ pHasTx }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;padding-top:8px">
+                  <table style="width:100%;border-collapse:collapse;font-size:13px">
+                    <thead>
+                      <tr>
+                        <th style="text-align:start;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hDate }}</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hType }}</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hRef }}</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hValue }}</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hProduct }}</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">Bitrix ID</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">Trax ID</th>
+                        <th style="text-align:start;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hPoints }}</th>
+                        <th style="text-align:start;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:0.4px;color:#6B7E85;background:#F6FAF8;border-bottom:1px solid #E4EBE8;white-space:nowrap">{{ t.hRunning }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <sc-for list="{{ pTx }}" as="x" hint-placeholder-count="4">
+                        <tr>
+                          <td style="padding:10px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75">{{ x.date }}</td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap"><span style="background:{{ x.typeBg }};color:{{ x.typeColor }};font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px">{{ x.typeLabel }}</span></td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75"><span style="direction:ltr;unicode-bidi:embed">{{ x.ref }}</span></td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap">{{ x.value }}</td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap">{{ x.product }}</td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75"><span style="direction:ltr;unicode-bidi:embed">{{ x.bitrix }}</span></td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap;color:#5B6E75"><span style="direction:ltr;unicode-bidi:embed">{{ x.trax }}</span></td>
+                          <td style="padding:10px 12px;border-bottom:1px solid #EEF2F0;white-space:nowrap"><span style="font-weight:700;color:{{ x.ptsColor }};direction:ltr;unicode-bidi:embed">{{ x.pts }}</span></td>
+                          <td style="padding:10px 16px;border-bottom:1px solid #EEF2F0;white-space:nowrap;font-weight:600">{{ x.after }}</td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pNoTx }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:20px;color:#5B6E75;font-size:13px">{{ t.noHistory }}</div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Register Customer" style="display:flex;flex-direction:column;gap:16px;max-width:560px">
+          <div style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:24px;display:flex;flex-direction:column;gap:18px">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.fullName }}</label>
+              <input value="{{ regName }}" onChange="{{ onRegName }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+              <sc-if value="{{ regErrName }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ regErrName }}</div></sc-if>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.mobileLbl }}</label>
+              <input value="{{ regMobile }}" onChange="{{ onRegMobile }}" placeholder="05xxxxxxxx" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+              <sc-if value="{{ regErrMobile }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ regErrMobile }}</div></sc-if>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.emailLbl }}</label>
+              <input value="{{ regEmail }}" onChange="{{ onRegEmail }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+              <sc-if value="{{ regErrEmail }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ regErrEmail }}</div></sc-if>
+            </div>
+            <div>
+              <button onClick="{{ doRegister }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:11px 22px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.registerBtn }}</button>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isEarn }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Add Points" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+          <div style="flex:2;min-width:320px;max-width:640px;background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:24px;display:flex;flex-direction:column;gap:18px">
+
+            <sc-if value="{{ earnNoCustomers }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+                <div style="color:#5B6E75">{{ t.noCustomersYet }}</div>
+                <button onClick="{{ goRegister }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88">{{ t.registerBtn }}</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ earnPickerOpen }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.selectCustomer }}</label>
+                <input value="{{ earnQ }}" onChange="{{ onEarnQ }}" placeholder="{{ t.searchPh }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+                  <sc-for list="{{ earnMatches }}" as="m" hint-placeholder-count="3">
+                    <button onClick="{{ m.pick }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E4EBE8;border-radius:10px;background:#FFFFFF;font-family:inherit;font-size:13px;cursor:pointer;text-align:start;width:100%;box-sizing:border-box" style-hover="border-color:#2FB89E;background:#F2FBF9" style-focus="outline:2px solid #2FB89E;outline-offset:2px">
+                      <span style="font-weight:600">{{ m.name }}</span>
+                      <span style="color:#5B6E75;direction:ltr;unicode-bidi:embed">{{ m.mobile }}</span>
+                      <span style="color:#1E7A69;font-weight:600;white-space:nowrap">{{ m.balance }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ earnNoMatch }}" hint-placeholder-val="{{ false }}"><div style="color:#5B6E75;font-size:13px;margin-top:10px">{{ t.noMatch }}</div></sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ earnHasCustomer }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F2FBF9;border:1px solid #BFE8DE;border-radius:10px;padding:12px 14px;flex-wrap:wrap">
+                <div>
+                  <div style="font-weight:700">{{ earnCustName }}</div>
+                  <div style="color:#5B6E75;font-size:12px"><span style="direction:ltr;unicode-bidi:embed">{{ earnCustMobile }}</span> · {{ earnCustBalance }}</div>
+                </div>
+                <button onClick="{{ earnClearCustomer }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:10px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#E9EFED">{{ t.change }}</button>
+              </div>
+
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.bookingRef }}</label>
+                <input value="{{ earnRef }}" onChange="{{ onEarnRef }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                <sc-if value="{{ earnErrRef }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ earnErrRef }}</div></sc-if>
+              </div>
+
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.bookingValueLbl }}</label>
+                <input value="{{ earnValue }}" onChange="{{ onEarnValue }}" type="number" min="0" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                <sc-if value="{{ earnErrValue }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ earnErrValue }}</div></sc-if>
+              </div>
+
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.productType }}</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <sc-for list="{{ productOptions }}" as="p" hint-placeholder-count="3">
+                    <button onClick="{{ p.pick }}" style="flex:1;min-width:110px;padding:10px 12px;border:1.5px solid {{ p.border }};background:{{ p.bg }};color:{{ p.color }};border-radius:10px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ p.label }}</button>
+                  </sc-for>
+                </div>
+                <div style="color:#5B6E75;font-size:12px;margin-top:6px">{{ t.noFlightsNote }}</div>
+              </div>
+
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div style="flex:1;min-width:180px">
+                  <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Bitrix ID</label>
+                  <input value="{{ earnBitrix }}" onChange="{{ onEarnBitrix }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                  <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.bitrixHelp }}</div>
+                  <sc-if value="{{ earnErrBitrix }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ earnErrBitrix }}</div></sc-if>
+                </div>
+                <div style="flex:1;min-width:180px">
+                  <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Trax ID</label>
+                  <input value="{{ earnTrax }}" onChange="{{ onEarnTrax }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                  <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.traxHelp }}</div>
+                  <sc-if value="{{ earnErrTrax }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ earnErrTrax }}</div></sc-if>
+                </div>
+              </div>
+
+              <div>
+                <button onClick="{{ earnSubmit }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:11px 22px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.addBtn }}</button>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="flex:1;min-width:240px;max-width:320px;background:#E7F7F3;border:1px solid #BFE8DE;border-radius:14px;padding:22px">
+            <div style="font-size:12px;font-weight:700;color:#1E7A69">{{ t.previewTitle }}</div>
+            <div style="font-size:40px;font-weight:700;color:#1E7A69;direction:ltr;unicode-bidi:embed;text-align:start;letter-spacing:-1px;line-height:1.3">{{ earnPreviewPts }}</div>
+            <div style="font-size:13px;color:#4A5C63;margin-bottom:14px">{{ t.pts }}</div>
+            <div style="font-size:12px;color:#4A5C63;border-top:1px solid #BFE8DE;padding-top:14px;line-height:1.7">{{ t.earnRuleNote }}</div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isRedeem }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Redeem Points" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+          <div style="flex:2;min-width:320px;max-width:640px;background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:24px;display:flex;flex-direction:column;gap:18px">
+
+            <sc-if value="{{ redeemNoCustomers }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+                <div style="color:#5B6E75">{{ t.noCustomersYet }}</div>
+                <button onClick="{{ goRegister }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88">{{ t.registerBtn }}</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ redeemPickerOpen }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.selectCustomer }}</label>
+                <input value="{{ redeemQ }}" onChange="{{ onRedeemQ }}" placeholder="{{ t.searchPh }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none" style-focus="border-color:#2FB89E;box-shadow:0 0 0 3px rgba(47,184,158,0.25)">
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+                  <sc-for list="{{ redeemMatches }}" as="m" hint-placeholder-count="3">
+                    <button onClick="{{ m.pick }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #E4EBE8;border-radius:10px;background:#FFFFFF;font-family:inherit;font-size:13px;cursor:pointer;text-align:start;width:100%;box-sizing:border-box" style-hover="border-color:#E8825C;background:#FDF5F1" style-focus="outline:2px solid #E8825C;outline-offset:2px">
+                      <span style="font-weight:600">{{ m.name }}</span>
+                      <span style="color:#5B6E75;direction:ltr;unicode-bidi:embed">{{ m.mobile }}</span>
+                      <span style="color:#1E7A69;font-weight:600;white-space:nowrap">{{ m.balance }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ redeemNoMatch }}" hint-placeholder-val="{{ false }}"><div style="color:#5B6E75;font-size:13px;margin-top:10px">{{ t.noMatch }}</div></sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ redeemHasCustomer }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FDF5F1;border:1px solid #F2CDBB;border-radius:10px;padding:12px 14px;flex-wrap:wrap">
+                <div>
+                  <div style="font-weight:700">{{ redeemCustName }}</div>
+                  <div style="color:#5B6E75;font-size:12px"><span style="direction:ltr;unicode-bidi:embed">{{ redeemCustMobile }}</span> · {{ t.currentBalance }}: {{ redeemCustBalance }}</div>
+                </div>
+                <button onClick="{{ redeemClearCustomer }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:10px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#E9EFED">{{ t.change }}</button>
+              </div>
+
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">{{ t.pointsToRedeem }}</label>
+                <input value="{{ redeemPoints }}" onChange="{{ onRedeemPoints }}" type="number" min="0" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#E8825C;box-shadow:0 0 0 3px rgba(232,130,92,0.25)">
+                <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.minNote }}</div>
+                <sc-if value="{{ redeemErrPoints }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ redeemErrPoints }}</div></sc-if>
+              </div>
+
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div style="flex:1;min-width:180px">
+                  <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Bitrix ID</label>
+                  <input value="{{ redeemBitrix }}" onChange="{{ onRedeemBitrix }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#E8825C;box-shadow:0 0 0 3px rgba(232,130,92,0.25)">
+                  <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.bitrixHelp }}</div>
+                  <sc-if value="{{ redeemErrBitrix }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ redeemErrBitrix }}</div></sc-if>
+                </div>
+                <div style="flex:1;min-width:180px">
+                  <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Trax ID</label>
+                  <input value="{{ redeemTrax }}" onChange="{{ onRedeemTrax }}" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #DCE5E1;border-radius:10px;font-family:inherit;font-size:14px;color:#1A2B33;background:#FFFFFF;outline:none;direction:ltr;text-align:start" style-focus="border-color:#E8825C;box-shadow:0 0 0 3px rgba(232,130,92,0.25)">
+                  <div style="color:#5B6E75;font-size:12px;margin-top:4px">{{ t.traxHelp }}</div>
+                  <sc-if value="{{ redeemErrTrax }}" hint-placeholder-val="{{ false }}"><div style="color:#C0472C;font-size:12px;margin-top:6px">{{ redeemErrTrax }}</div></sc-if>
+                </div>
+              </div>
+
+              <div>
+                <button onClick="{{ redeemSubmit }}" style="background:#E8825C;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(232,130,92,0.35);padding:11px 22px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#D66F49" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.redeemBtn }}</button>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="flex:1;min-width:240px;max-width:320px;background:#FCEFE8;border:1px solid #F2CDBB;border-radius:14px;padding:22px">
+            <div style="font-size:12px;font-weight:700;color:#B85B33">{{ t.currentBalance }}</div>
+            <div style="font-size:40px;font-weight:700;color:#1A2B33;direction:ltr;unicode-bidi:embed;text-align:start;letter-spacing:-1px;line-height:1.3">{{ redeemBalanceBig }}</div>
+            <div style="font-size:13px;color:#4A5C63;margin-bottom:14px">{{ t.pts }}</div>
+            <div style="font-size:12px;color:#4A5C63;border-top:1px solid #F2CDBB;padding-top:14px;line-height:1.7">{{ t.redeemNote }}</div>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isTerms }}" hint-placeholder-val="{{ false }}">
+        <section data-screen-label="Terms and Conditions" style="max-width:780px">
+          <sc-if value="{{ isEnglish }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FDF5F1;border:1px solid #F2CDBB;border-radius:10px;padding:10px 16px;margin-bottom:14px;font-size:13px;color:#8A4A2E">Program terms are displayed in Arabic.</div>
+          </sc-if>
+          <div dir="rtl" style="background:#FFFFFF;border:1px solid #E4EBE8;border-radius:14px;box-shadow:0 1px 3px rgba(21,37,48,0.05);padding:28px 32px;text-align:right;line-height:2">
+            <h2 style="margin:0 0 4px;font-size:18px;color:#1A2B33">الشروط والأحكام — برنامج نقاط ترفل جيت</h2>
+            <div style="font-size:12px;color:#5B6E75;margin-bottom:18px">برنامج ولاء العملاء — للاستخدام الداخلي من قبل فريق المبيعات</div>
+
+            <h3 style="margin:0 0 8px;font-size:15px;color:#1E7A69">أحكام البرنامج</h3>
+            <ul style="margin:0 0 22px;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+              <li>قيمة النقطة: 1 نقطة = 1 ريال سعودي عند الاستبدال.</li>
+              <li>الكسب: 3 نقاط لكل 100 ريال سعودي (3%) على الباقات والفنادق والبرامج السياحية فقط.</li>
+              <li>رحلات الطيران لا تكسب أي نقاط.</li>
+              <li>تُحتسب النقاط على قيمة الحجز قبل الضرائب والرسوم.</li>
+              <li>الحد الأدنى للاستبدال: 100 نقطة.</li>
+              <li>الحجز المدفوع بالنقاط لا يكسب نقاطاً جديدة.</li>
+              <li>تنتهي صلاحية النقاط بعد 24 شهراً من عدم النشاط، وأي عملية كسب أو استبدال تجدّد صلاحية كامل الرصيد.</li>
+              <li>كل عملية كسب أو استبدال يجب أن تُسجَّل برقمَي Bitrix ID و Trax ID، ولا تُقبل أي عملية بدونهما.</li>
+            </ul>
+
+            <h3 style="margin:0 0 8px;font-size:15px;color:#1E7A69">شروط وأحكام إضافية</h3>
+            <ul style="margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+              <li>الحد الأقصى للنقاط المكتسبة هو 10,000 نقطة لكل حجز.</li>
+              <li>يمكنك الحصول على النقاط عن طريق اختيار العرض عند الدفع ولا يمكن دمجها مع أي عرض آخر أو كود خصم؛ حيث يُسمح باختيار عرض واحد فقط.</li>
+              <li>يتم احتساب النقاط المكتسبة بناءً على إجمالي مبلغ الحجز، باستثناء أي إضافات وضريبة المدينة وضريبة القيمة المضافة (إن وجدت).</li>
+              <li>بالنسبة لحجوزات الإقامة، لا يمكن استبدال النقاط على باقات العطلات، أو على خيار الدفع لاحقاً.</li>
+              <li>العرض متوفر لخيار الدفع المباشر فقط (لا يشمل خيار الدفع في مكان الإقامة).</li>
+              <li>تحتفظ الشركة بالحق في تغيير أو إلغاء هذا العرض وفقاً لتقديرها المطلق.</li>
+              <li>العرض غير صالح لوكلاء / وكالات السفر. في حال تم تحديد والتعرّف على أي إساءة استخدام، سيتم إلغاء الحجوزات دون إشعار مسبق.</li>
+              <li>تطبّق شروط وأحكام أخرى خاصّة برحلات الطيران، الإقامة، الأنشطة والمحفظة.</li>
+            </ul>
+          </div>
+        </section>
+      </sc-if>
+
+    </div>
+  </main>
+
+  <sc-if value="{{ earnConfirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ earnCancel }}" style="position:fixed;inset:0;background:rgba(26,43,51,0.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px" dir="{{ dir }}">
+      <div onClick="{{ stop }}" style="background:#FFFFFF;border-radius:16px;padding:26px;width:440px;max-width:100%;box-sizing:border-box;box-shadow:0 20px 50px rgba(21,37,48,0.35);animation:tg-pop 0.18s ease-out">
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px">{{ t.confirmEarnTitle }}</div>
+        <div style="font-size:12px;color:#5B6E75;margin-bottom:16px">{{ t.confirmHint }}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+          <sc-for list="{{ earnSummary }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;justify-content:space-between;gap:16px;font-size:13px;border-bottom:1px solid #EEF2F0;padding-bottom:8px">
+              <span style="color:#5B6E75">{{ r.label }}</span>
+              <span style="font-weight:600;color:{{ r.color }};direction:ltr;unicode-bidi:embed;text-align:end">{{ r.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ earnCancel }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:10px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#E9EFED" style-focus="outline:2px solid #2FB89E;outline-offset:2px">{{ t.cancel }}</button>
+          <button onClick="{{ earnApply }}" style="background:#2FB89E;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(47,184,158,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#279E88" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.addBtn }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ redeemConfirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ redeemCancel }}" style="position:fixed;inset:0;background:rgba(26,43,51,0.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px" dir="{{ dir }}">
+      <div onClick="{{ stop }}" style="background:#FFFFFF;border-radius:16px;padding:26px;width:440px;max-width:100%;box-sizing:border-box;box-shadow:0 20px 50px rgba(21,37,48,0.35);animation:tg-pop 0.18s ease-out">
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px">{{ t.confirmRedeemTitle }}</div>
+        <div style="font-size:12px;color:#5B6E75;margin-bottom:16px">{{ t.confirmHint }}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+          <sc-for list="{{ redeemSummary }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;justify-content:space-between;gap:16px;font-size:13px;border-bottom:1px solid #EEF2F0;padding-bottom:8px">
+              <span style="color:#5B6E75">{{ r.label }}</span>
+              <span style="font-weight:600;color:{{ r.color }};direction:ltr;unicode-bidi:embed;text-align:end">{{ r.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ redeemCancel }}" style="background:#F1F6F4;border:1px solid #DCE5E1;color:#1A2B33;border-radius:10px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#E9EFED" style-focus="outline:2px solid #E8825C;outline-offset:2px">{{ t.cancel }}</button>
+          <button onClick="{{ redeemApply }}" style="background:#E8825C;color:#FFFFFF;border:none;border-radius:10px;box-shadow:0 2px 6px rgba(232,130,92,0.35);padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#D66F49" style-focus="outline:2px solid #1A2B33;outline-offset:2px">{{ t.redeemBtn }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toastMsg }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A2B33;color:#FFFFFF;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 8px 24px rgba(26,43,51,0.3);animation:tg-pop 0.2s ease-out">{{ toastMsg }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;earnRate&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 3, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 1, &quot;max&quot;: 10, &quot;section&quot;: &quot;Business rules&quot;, &quot;description&quot;: &quot;Points earned per 100 SAR&quot; },
+  &quot;minRedeem&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 100, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 0, &quot;max&quot;: 1000, &quot;section&quot;: &quot;Business rules&quot;, &quot;description&quot;: &quot;Minimum points per redemption&quot; },
+  &quot;maxEarnPerBooking&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 10000, &quot;tsType&quot;: &quot;number&quot;, &quot;min&quot;: 100, &quot;max&quot;: 100000, &quot;section&quot;: &quot;Business rules&quot;, &quot;description&quot;: &quot;Max points earned per booking&quot; }
+}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('tg-loyalty-v1') || '{}') || {}; } catch (e) { saved = {}; }
+    this.state = {
+      lang: saved.lang || 'ar',
+      route: saved.route || 'dashboard',
+      profileId: saved.profileId || null,
+      customers: saved.customers || [],
+      transactions: saved.transactions || [],
+      search: '', sortKey: 'last', sortDir: -1,
+      reg: { name: '', mobile: '', email: '' }, regErrors: {},
+      earn: { customerId: null, q: '', ref: '', value: '', product: 'package', bitrix: '', trax: '' },
+      earnErrors: {}, earnOpen: false,
+      redeem: { customerId: null, q: '', points: '', bitrix: '', trax: '' },
+      redeemErrors: {}, redeemOpen: false,
+      toast: null
+    };
+  }
+
+  save() {
+    const s = this.state;
+    try {
+      localStorage.setItem('tg-loyalty-v1', JSON.stringify({
+        lang: s.lang, route: s.route, profileId: s.profileId,
+        customers: s.customers, transactions: s.transactions
+      }));
+    } catch (e) {}
+  }
+  set(next) { this.setState(next, () => this.save()); }
+
+  rate() { return this.props.earnRate ?? 3; }
+  minRedeem() { return this.props.minRedeem ?? 100; }
+  maxEarn() { return this.props.maxEarnPerBooking ?? 10000; }
+
+  tr() {
+    const min = this.fmtNum(this.minRedeem());
+    const rate = this.fmtNum(this.rate());
+    const cap = this.fmtNum(this.maxEarn());
+    const T = {
+      ar: {
+        appSub: 'برنامج نقاط الولاء — أداة داخلية لفريق المبيعات',
+        footerNote: 'ترفل جيت للسفر والسياحة',
+        langToggle: 'English',
+        nav_dashboard: 'لوحة التحكم', nav_customers: 'العملاء', nav_register: 'تسجيل عميل',
+        nav_earn: 'إضافة نقاط', nav_redeem: 'استبدال نقاط', nav_terms: 'الشروط والأحكام',
+        title_dashboard: 'لوحة التحكم', title_customers: 'العملاء', title_register: 'تسجيل عميل جديد',
+        title_earn: 'إضافة نقاط', title_redeem: 'استبدال نقاط', title_terms: 'الشروط والأحكام', title_profile: 'ملف العميل',
+        kCustomers: 'العملاء المسجّلون', kIssued: 'النقاط الممنوحة', kRedeemed: 'النقاط المستبدلة', kLiability: 'الرصيد القائم',
+        quick: 'إجراءات سريعة', recent: 'أحدث العمليات',
+        qRegDesc: 'إضافة عميل جديد إلى البرنامج', qEarnDesc: 'تسجيل نقاط حجز جديد', qRedeemDesc: 'خصم نقاط من رصيد عميل',
+        noTx: 'لا توجد عمليات بعد — ستظهر هنا آخر عمليات الكسب والاستبدال. ابدأ بإضافة نقاط لأول حجز.',
+        searchPh: 'ابحث بالاسم أو رقم الجوال',
+        registerBtn: 'تسجيل العميل', addBtn: 'إضافة النقاط', redeemBtn: 'استبدال النقاط',
+        hName: 'الاسم', hMobile: 'الجوال', hBalance: 'الرصيد', hLast: 'آخر نشاط', hExpiry: 'تاريخ الانتهاء',
+        hDate: 'التاريخ', hType: 'النوع', hRef: 'مرجع الحجز', hValue: 'قيمة الحجز', hProduct: 'نوع المنتج',
+        hPoints: 'النقاط', hRunning: 'الرصيد بعد العملية', hCustomer: 'العميل',
+        earn: 'كسب', redeem: 'استبدال',
+        emptyCustomers: 'لا يوجد عملاء بعد. سجّل أول عميل لبدء برنامج النقاط.',
+        noResults: 'لا توجد نتائج مطابقة — جرّب اسماً آخر أو رقم جوال مختلفاً.',
+        noMatch: 'لا يوجد عميل مطابق — تأكد من الاسم أو الرقم، أو سجّل عميلاً جديداً.',
+        noCustomersYet: 'لا يوجد عملاء بعد — سجّل عميلاً أولاً لتتمكن من تسجيل العمليات.',
+        fullName: 'الاسم الكامل', mobileLbl: 'رقم الجوال', emailLbl: 'البريد الإلكتروني (اختياري)',
+        errName: 'أدخل اسم العميل.',
+        errMobile: 'أدخل رقم جوال سعودي صحيح (مثال: 0512345678 أو ‎+9665xxxxxxxx).',
+        errDup: 'هذا الرقم مسجّل لعميل آخر — ابحث عنه في صفحة العملاء بدلاً من تسجيله مرة أخرى.',
+        errEmail: 'أدخل بريداً إلكترونياً صحيحاً أو اترك الحقل فارغاً.',
+        errRef: 'أدخل مرجع الحجز.',
+        errValue: 'أدخل قيمة حجز أكبر من صفر (قبل الضرائب والرسوم).',
+        errBitrix: 'أدخل Bitrix ID — لا تُسجَّل أي عملية بدونه.',
+        errTrax: 'أدخل Trax ID — لا تُسجَّل أي عملية بدونه.',
+        errPoints: 'أدخل عدد نقاط صحيحاً.',
+        errMin: 'الحد الأدنى للاستبدال {n} نقطة — أدخل قيمة أعلى.',
+        errBalance: 'الرصيد غير كافٍ — رصيد العميل الحالي {n} نقطة.',
+        selectCustomer: 'اختر العميل', change: 'تغيير',
+        registeredLbl: 'تاريخ التسجيل', codeLbl: 'رمز الدخول للعميل', balancePts: 'الرصيد (نقاط)', balanceSar: 'القيمة (ر.س)',
+        lastLbl: 'آخر نشاط', expiryLbl: 'تاريخ الانتهاء',
+        history: 'سجل العمليات', noHistory: 'لا توجد عمليات لهذا العميل بعد — أضف نقاطاً لأول حجز له.',
+        notFound: 'العميل غير موجود.', backToCustomers: 'عودة إلى العملاء',
+        bookingRef: 'مرجع الحجز', bookingValueLbl: 'قيمة الحجز بالريال (قبل الضرائب والرسوم)',
+        productType: 'نوع المنتج', prod_package: 'باقة', prod_hotel: 'فندق', prod_program: 'برنامج سياحي',
+        noFlightsNote: 'رحلات الطيران لا تكسب نقاطاً ولذلك لا تظهر هنا.',
+        bitrixHelp: 'رقم العملية في Bitrix — إلزامي', traxHelp: 'رقم العملية في Trax — إلزامي',
+        previewTitle: 'النقاط المحتسبة',
+        earnRuleNote: 'تُحتسب ' + rate + ' نقاط لكل 100 ر.س على قيمة الحجز قبل الضرائب والرسوم، بحد أقصى ' + cap + ' نقطة لكل حجز. الحجز المدفوع بالنقاط لا يكسب نقاطاً جديدة.',
+        currentBalance: 'الرصيد الحالي', pointsToRedeem: 'النقاط المطلوب استبدالها',
+        minNote: 'الحد الأدنى للاستبدال ' + min + ' نقطة.',
+        redeemNote: '1 نقطة = 1 ر.س. أي عملية استبدال تجدّد صلاحية كامل الرصيد لمدة 24 شهراً.',
+        confirmEarnTitle: 'تأكيد إضافة النقاط', confirmRedeemTitle: 'تأكيد الاستبدال',
+        confirmHint: 'راجع التفاصيل قبل التأكيد — سيتم تحديث رصيد العميل مباشرة.',
+        confirm: 'تأكيد', cancel: 'إلغاء',
+        ptsToAdd: 'النقاط المضافة', ptsToRemove: 'النقاط المستبدلة', newBalance: 'الرصيد بعد العملية',
+        toastRegistered: 'تم تسجيل العميل.', toastEarned: 'تمت إضافة النقاط وتحديث الرصيد.', toastRedeemed: 'تم الاستبدال وتحديث الرصيد.',
+        pts: 'نقطة', sar: 'ر.س'
+      },
+      en: {
+        appSub: 'Loyalty points program — internal sales tool',
+        footerNote: 'Travel Gate for Travel & Tourism',
+        langToggle: 'العربية',
+        nav_dashboard: 'Dashboard', nav_customers: 'Customers', nav_register: 'Register customer',
+        nav_earn: 'Add points', nav_redeem: 'Redeem points', nav_terms: 'Terms & conditions',
+        title_dashboard: 'Dashboard', title_customers: 'Customers', title_register: 'Register a new customer',
+        title_earn: 'Add points', title_redeem: 'Redeem points', title_terms: 'Terms & conditions', title_profile: 'Customer profile',
+        kCustomers: 'Registered customers', kIssued: 'Points issued', kRedeemed: 'Points redeemed', kLiability: 'Outstanding liability',
+        quick: 'Quick actions', recent: 'Recent transactions',
+        qRegDesc: 'Add a new customer to the program', qEarnDesc: 'Record points for a new booking', qRedeemDesc: 'Deduct points from a balance',
+        noTx: 'No transactions yet — the latest earns and redemptions will appear here. Start by adding points for a booking.',
+        searchPh: 'Search by name or mobile',
+        registerBtn: 'Register customer', addBtn: 'Add points', redeemBtn: 'Redeem points',
+        hName: 'Name', hMobile: 'Mobile', hBalance: 'Balance', hLast: 'Last activity', hExpiry: 'Expiry date',
+        hDate: 'Date', hType: 'Type', hRef: 'Booking ref', hValue: 'Booking value', hProduct: 'Product',
+        hPoints: 'Points', hRunning: 'Running balance', hCustomer: 'Customer',
+        earn: 'Earn', redeem: 'Redeem',
+        emptyCustomers: 'No customers yet. Register the first customer to start the points program.',
+        noResults: 'No matching results — try another name or a different mobile number.',
+        noMatch: 'No matching customer — check the name or number, or register a new customer.',
+        noCustomersYet: 'No customers yet — register a customer first to record transactions.',
+        fullName: 'Full name', mobileLbl: 'Mobile number', emailLbl: 'Email (optional)',
+        errName: 'Enter the customer\u2019s name.',
+        errMobile: 'Enter a valid Saudi mobile number (e.g. 0512345678 or +9665xxxxxxxx).',
+        errDup: 'This number is already registered to another customer — find them on the Customers page instead.',
+        errEmail: 'Enter a valid email address or leave the field empty.',
+        errRef: 'Enter the booking reference.',
+        errValue: 'Enter a booking value greater than zero (before taxes and fees).',
+        errBitrix: 'Enter the Bitrix ID — no transaction is recorded without it.',
+        errTrax: 'Enter the Trax ID — no transaction is recorded without it.',
+        errPoints: 'Enter a valid whole number of points.',
+        errMin: 'Minimum redemption is {n} points — enter a higher amount.',
+        errBalance: 'Insufficient balance — the customer\u2019s current balance is {n} points.',
+        selectCustomer: 'Select customer', change: 'Change',
+        registeredLbl: 'Registered', codeLbl: 'Customer access code', balancePts: 'Balance (points)', balanceSar: 'Value (SAR)',
+        lastLbl: 'Last activity', expiryLbl: 'Expiry date',
+        history: 'Transaction history', noHistory: 'No transactions for this customer yet — add points for their first booking.',
+        notFound: 'Customer not found.', backToCustomers: 'Back to customers',
+        bookingRef: 'Booking reference', bookingValueLbl: 'Booking value in SAR (before taxes and fees)',
+        productType: 'Product type', prod_package: 'Package', prod_hotel: 'Hotel', prod_program: 'Tour program',
+        noFlightsNote: 'Flights earn no points, so they are not offered here.',
+        bitrixHelp: 'Deal number in Bitrix — required', traxHelp: 'Transaction number in Trax — required',
+        previewTitle: 'Points to be added',
+        earnRuleNote: rate + ' points per 100 SAR on the booking value before taxes and fees, capped at ' + cap + ' points per booking. Bookings paid with points earn no new points.',
+        currentBalance: 'Current balance', pointsToRedeem: 'Points to redeem',
+        minNote: 'Minimum redemption is ' + min + ' points.',
+        redeemNote: '1 point = 1 SAR. Any redemption renews the 24-month expiry on the entire balance.',
+        confirmEarnTitle: 'Confirm adding points', confirmRedeemTitle: 'Confirm redemption',
+        confirmHint: 'Review the details before confirming — the customer\u2019s balance will be updated immediately.',
+        confirm: 'Confirm', cancel: 'Cancel',
+        ptsToAdd: 'Points to add', ptsToRemove: 'Points to redeem', newBalance: 'Balance after',
+        toastRegistered: 'Customer registered.', toastEarned: 'Points added and balance updated.', toastRedeemed: 'Points redeemed and balance updated.',
+        pts: 'points', sar: 'SAR'
+      }
+    };
+    return T[this.state.lang] || T.ar;
+  }
+
+  fmtNum(n) { return (Number(n) || 0).toLocaleString('en-US'); }
+  fmtDate(d) {
+    if (!d) return '\u2014';
+    try {
+      return new Intl.DateTimeFormat(this.state.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d));
+    } catch (e) { return new Date(d).toLocaleDateString(); }
+  }
+  fmtDateTime(d) {
+    if (!d) return '\u2014';
+    try {
+      return new Intl.DateTimeFormat(this.state.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(d));
+    } catch (e) { return new Date(d).toLocaleString(); }
+  }
+  expiryOf(c) { const d = new Date(c.lastActivity); d.setMonth(d.getMonth() + 24); return d; }
+  normMobile(v) {
+    let d = String(v || '').replace(/\D/g, '');
+    if (d.indexOf('00966') === 0) d = d.slice(5);
+    if (d.indexOf('966') === 0) d = d.slice(3);
+    if (d.indexOf('5') === 0 && d.length === 9) d = '0' + d;
+    return d;
+  }
+  custById(id) { return this.state.customers.find(c => c.id === id) || null; }
+  calcPts(value) {
+    const v = parseFloat(value);
+    if (!isFinite(v) || v <= 0) return 0;
+    return Math.min(this.maxEarn(), Math.floor(v * this.rate() / 100));
+  }
+
+  nav(route, profileId) {
+    const next = { route, earnOpen: false, redeemOpen: false };
+    if (profileId !== undefined) next.profileId = profileId;
+    this.set(next);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  field(section, key) {
+    return ev => {
+      const val = (ev && ev.target) ? ev.target.value : ev;
+      this.setState(s => {
+        const errKey = section + 'Errors';
+        const errs = Object.assign({}, s[errKey]); delete errs[key];
+        return { [section]: Object.assign({}, s[section], { [key]: val }), [errKey]: errs };
+      });
+    };
+  }
+
+  showToast(msg) {
+    const id = Date.now();
+    this.setState({ toast: { id, msg } });
+    setTimeout(() => {
+      if (this.state.toast && this.state.toast.id === id) this.setState({ toast: null });
+    }, 2800);
+  }
+
+  genCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
+
+  componentDidMount() {
+    if (this.state.customers.some(c => !c.accessCode)) {
+      this.set({ customers: this.state.customers.map(c => c.accessCode ? c : Object.assign({}, c, { accessCode: this.genCode() })) });
+    }
+  }
+
+  register() {
+    const t = this.tr(); const r = this.state.reg; const errs = {};
+    if (!r.name.trim()) errs.name = t.errName;
+    const nm = this.normMobile(r.mobile);
+    if (!/^05\d{8}$/.test(nm)) errs.mobile = t.errMobile;
+    else if (this.state.customers.some(c => c.mobile === nm)) errs.mobile = t.errDup;
+    if (r.email.trim() && !/^\S+@\S+\.\S+$/.test(r.email.trim())) errs.email = t.errEmail;
+    if (Object.keys(errs).length) { this.setState({ regErrors: errs }); return; }
+    const now = new Date().toISOString();
+    const c = { id: 'c' + Date.now(), name: r.name.trim(), mobile: nm, email: r.email.trim(), registeredAt: now, balance: 0, lastActivity: now, accessCode: this.genCode() };
+    this.set({
+      customers: this.state.customers.concat([c]),
+      reg: { name: '', mobile: '', email: '' }, regErrors: {},
+      route: 'profile', profileId: c.id
+    });
+    this.showToast(t.toastRegistered);
+  }
+
+  earnSubmit() {
+    const t = this.tr(); const e = this.state.earn; const errs = {};
+    if (!e.ref.trim()) errs.ref = t.errRef;
+    const v = parseFloat(e.value);
+    if (!isFinite(v) || v <= 0) errs.value = t.errValue;
+    if (!e.bitrix.trim()) errs.bitrix = t.errBitrix;
+    if (!e.trax.trim()) errs.trax = t.errTrax;
+    if (Object.keys(errs).length) { this.setState({ earnErrors: errs }); return; }
+    this.setState({ earnOpen: true });
+  }
+  earnApply() {
+    const t = this.tr(); const e = this.state.earn; const c = this.custById(e.customerId);
+    if (!c) return;
+    const pts = this.calcPts(e.value);
+    const now = new Date().toISOString();
+    const after = c.balance + pts;
+    const tx = { id: 'tx' + Date.now(), customerId: c.id, date: now, type: 'earn', ref: e.ref.trim(), value: parseFloat(e.value), product: e.product, bitrix: e.bitrix.trim(), trax: e.trax.trim(), points: pts, after };
+    this.set({
+      customers: this.state.customers.map(x => x.id === c.id ? Object.assign({}, x, { balance: after, lastActivity: now }) : x),
+      transactions: this.state.transactions.concat([tx]),
+      earn: { customerId: null, q: '', ref: '', value: '', product: 'package', bitrix: '', trax: '' },
+      earnErrors: {}, earnOpen: false,
+      route: 'profile', profileId: c.id
+    });
+    this.showToast(t.toastEarned);
+  }
+
+  redeemSubmit() {
+    const t = this.tr(); const r = this.state.redeem; const errs = {};
+    const c = this.custById(r.customerId);
+    const p = Number(r.points);
+    if (!r.points || !Number.isInteger(p) || p <= 0) errs.points = t.errPoints;
+    else if (p < this.minRedeem()) errs.points = t.errMin.replace('{n}', this.fmtNum(this.minRedeem()));
+    else if (c && p > c.balance) errs.points = t.errBalance.replace('{n}', this.fmtNum(c.balance));
+    if (!r.bitrix.trim()) errs.bitrix = t.errBitrix;
+    if (!r.trax.trim()) errs.trax = t.errTrax;
+    if (Object.keys(errs).length) { this.setState({ redeemErrors: errs }); return; }
+    this.setState({ redeemOpen: true });
+  }
+  redeemApply() {
+    const t = this.tr(); const r = this.state.redeem; const c = this.custById(r.customerId);
+    if (!c) return;
+    const p = Number(r.points);
+    const now = new Date().toISOString();
+    const after = c.balance - p;
+    const tx = { id: 'tx' + Date.now(), customerId: c.id, date: now, type: 'redeem', ref: '\u2014', value: 0, product: '', bitrix: r.bitrix.trim(), trax: r.trax.trim(), points: -p, after };
+    this.set({
+      customers: this.state.customers.map(x => x.id === c.id ? Object.assign({}, x, { balance: after, lastActivity: now }) : x),
+      transactions: this.state.transactions.concat([tx]),
+      redeem: { customerId: null, q: '', points: '', bitrix: '', trax: '' },
+      redeemErrors: {}, redeemOpen: false,
+      route: 'profile', profileId: c.id
+    });
+    this.showToast(t.toastRedeemed);
+  }
+
+  matches(q) {
+    const s = this.state;
+    const qq = String(q || '').trim().toLowerCase();
+    const qd = qq.replace(/\D/g, '');
+    return s.customers.filter(c =>
+      !qq || c.name.toLowerCase().indexOf(qq) >= 0 || (qd && c.mobile.indexOf(qd) >= 0)
+    ).slice(0, 8);
+  }
+
+  txRow(x, t) {
+    const earn = x.type === 'earn';
+    return {
+      date: this.fmtDateTime(x.date),
+      typeLabel: earn ? t.earn : t.redeem,
+      typeBg: earn ? 'rgba(47,184,158,0.14)' : 'rgba(232,130,92,0.16)',
+      typeColor: earn ? '#1E7A69' : '#B85B33',
+      ref: x.ref || '\u2014',
+      value: earn ? this.fmtNum(x.value) + ' ' + t.sar : '\u2014',
+      product: earn && x.product ? t['prod_' + x.product] : '\u2014',
+      bitrix: x.bitrix, trax: x.trax,
+      pts: (x.points > 0 ? '+' : '\u2212') + this.fmtNum(Math.abs(x.points)),
+      ptsColor: x.points > 0 ? '#1E7A69' : '#B85B33',
+      after: this.fmtNum(x.after)
+    };
+  }
+
+  renderVals() {
+    const s = this.state; const t = this.tr();
+    const isAr = s.lang === 'ar';
+    const routes = ['dashboard', 'customers', 'register', 'earn', 'redeem', 'terms'];
+    const navItems = routes.map(r => {
+      const active = s.route === r || (r === 'customers' && s.route === 'profile');
+      return {
+        label: t['nav_' + r],
+        go: () => this.nav(r),
+        bg: active ? '#2FB89E' : 'transparent',
+        color: active ? '#FFFFFF' : 'rgba(255,255,255,0.82)',
+        weight: active ? '700' : '500'
+      };
+    });
+
+    const byDate = s.transactions.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+    const issued = s.transactions.filter(x => x.type === 'earn').reduce((a, x) => a + x.points, 0);
+    const redeemed = s.transactions.filter(x => x.type === 'redeem').reduce((a, x) => a - x.points, 0);
+    const liability = s.customers.reduce((a, c) => a + c.balance, 0);
+
+    const recentTx = byDate.slice(0, 8).map(x => {
+      const c = this.custById(x.customerId);
+      const row = this.txRow(x, t);
+      return Object.assign(row, { cust: c ? c.name : '\u2014', open: () => this.nav('profile', x.customerId) });
+    });
+
+    // Customers table
+    const q = s.search.trim().toLowerCase();
+    const qd = q.replace(/\D/g, '');
+    let list = s.customers.filter(c => !q || c.name.toLowerCase().indexOf(q) >= 0 || (qd && c.mobile.indexOf(qd) >= 0));
+    const dir = s.sortDir;
+    list = list.slice().sort((a, b) => {
+      if (s.sortKey === 'name') return dir * a.name.localeCompare(b.name);
+      if (s.sortKey === 'mobile') return dir * a.mobile.localeCompare(b.mobile);
+      if (s.sortKey === 'balance') return dir * (a.balance - b.balance);
+      return dir * (new Date(a.lastActivity) - new Date(b.lastActivity));
+    });
+    const hdr = (key, label) => ({
+      label,
+      ind: s.sortKey === key ? (s.sortDir > 0 ? '\u25B2' : '\u25BC') : '',
+      click: () => this.setState({ sortKey: key, sortDir: s.sortKey === key ? -s.sortDir : (key === 'name' ? 1 : -1) })
+    });
+    const custRows = list.map(c => ({
+      name: c.name,
+      mobile: c.mobile,
+      balance: this.fmtNum(c.balance),
+      last: this.fmtDate(c.lastActivity),
+      expiry: this.fmtDate(this.expiryOf(c)),
+      open: () => this.nav('profile', c.id)
+    }));
+
+    // Profile
+    const pc = s.route === 'profile' ? this.custById(s.profileId) : null;
+    const pTxList = pc ? byDate.filter(x => x.customerId === pc.id) : [];
+    const pStats = pc ? [
+      { label: t.balancePts, value: this.fmtNum(pc.balance), color: '#2FB89E' },
+      { label: t.balanceSar, value: this.fmtNum(pc.balance) + ' ' + t.sar, color: '#1A2B33' },
+      { label: t.lastLbl, value: this.fmtDate(pc.lastActivity), color: '#1A2B33' },
+      { label: t.expiryLbl, value: this.fmtDate(this.expiryOf(pc)), color: '#B85B33' }
+    ] : [];
+
+    // Earn
+    const e = s.earn;
+    const ec = this.custById(e.customerId);
+    const earnPts = this.calcPts(e.value);
+    const productOptions = ['package', 'hotel', 'program'].map(p => {
+      const sel = e.product === p;
+      return {
+        label: t['prod_' + p],
+        pick: () => this.field('earn', 'product')(p),
+        border: sel ? '#2FB89E' : '#D3DDD9',
+        bg: sel ? '#E7F7F3' : '#FFFFFF',
+        color: sel ? '#1E7A69' : '#4A5C63'
+      };
+    });
+    const earnMatches = this.matches(e.q).map(c => ({
+      name: c.name, mobile: c.mobile,
+      balance: this.fmtNum(c.balance) + ' ' + t.pts,
+      pick: () => this.setState(st => ({ earn: Object.assign({}, st.earn, { customerId: c.id }) }))
+    }));
+    const earnSummary = ec ? [
+      { label: t.hCustomer, value: ec.name, color: '#1A2B33' },
+      { label: t.bookingRef, value: e.ref, color: '#1A2B33' },
+      { label: t.hValue, value: this.fmtNum(parseFloat(e.value) || 0) + ' ' + t.sar, color: '#1A2B33' },
+      { label: t.hProduct, value: t['prod_' + e.product], color: '#1A2B33' },
+      { label: 'Bitrix ID', value: e.bitrix, color: '#1A2B33' },
+      { label: 'Trax ID', value: e.trax, color: '#1A2B33' },
+      { label: t.ptsToAdd, value: '+' + this.fmtNum(earnPts), color: '#1E7A69' },
+      { label: t.newBalance, value: this.fmtNum((ec.balance || 0) + earnPts), color: '#1A2B33' }
+    ] : [];
+
+    // Redeem
+    const r = s.redeem;
+    const rc = this.custById(r.customerId);
+    const rPts = Number(r.points) || 0;
+    const redeemMatches = this.matches(r.q).map(c => ({
+      name: c.name, mobile: c.mobile,
+      balance: this.fmtNum(c.balance) + ' ' + t.pts,
+      pick: () => this.setState(st => ({ redeem: Object.assign({}, st.redeem, { customerId: c.id }) }))
+    }));
+    const redeemSummary = rc ? [
+      { label: t.hCustomer, value: rc.name, color: '#1A2B33' },
+      { label: t.currentBalance, value: this.fmtNum(rc.balance), color: '#1A2B33' },
+      { label: 'Bitrix ID', value: r.bitrix, color: '#1A2B33' },
+      { label: 'Trax ID', value: r.trax, color: '#1A2B33' },
+      { label: t.ptsToRemove, value: '\u2212' + this.fmtNum(rPts), color: '#B85B33' },
+      { label: t.newBalance, value: this.fmtNum((rc.balance || 0) - rPts), color: '#1A2B33' }
+    ] : [];
+
+    const hasCustomers = s.customers.length > 0;
+
+    return {
+      t, dir: isAr ? 'rtl' : 'ltr', isEnglish: !isAr,
+      toggleLang: () => this.set({ lang: isAr ? 'en' : 'ar' }),
+      pageTitle: pc && s.route === 'profile' ? pc.name : (t['title_' + s.route] || ''),
+      navItems,
+      isDashboard: s.route === 'dashboard', isCustomers: s.route === 'customers',
+      isProfile: s.route === 'profile', isRegister: s.route === 'register',
+      isEarn: s.route === 'earn', isRedeem: s.route === 'redeem', isTerms: s.route === 'terms',
+      goRegister: () => this.nav('register'),
+      goEarn: () => this.nav('earn'),
+      goRedeem: () => this.nav('redeem'),
+      goCustomers: () => this.nav('customers'),
+
+      kpis: [
+        { label: t.kCustomers, value: this.fmtNum(s.customers.length), color: '#1A2B33' },
+        { label: t.kIssued, value: this.fmtNum(issued), color: '#1E7A69' },
+        { label: t.kRedeemed, value: this.fmtNum(redeemed), color: '#B85B33' },
+        { label: t.kLiability, value: this.fmtNum(liability) + ' ' + t.sar, color: '#1A2B33' }
+      ],
+      recentTx, hasRecent: recentTx.length > 0, noRecent: recentTx.length === 0,
+
+      search: s.search,
+      onSearch: ev => this.setState({ search: ev.target.value }),
+      custHeaders: [hdr('name', t.hName), hdr('mobile', t.hMobile), hdr('balance', t.hBalance), hdr('last', t.hLast), hdr('expiry', t.hExpiry)],
+      custRows,
+      hasRows: custRows.length > 0,
+      noCustomers: !hasCustomers,
+      noResults: hasCustomers && custRows.length === 0,
+
+      profileFound: !!pc, profileMissing: s.route === 'profile' && !pc,
+      pName: pc ? pc.name : '', pMobile: pc ? pc.mobile : '',
+      pInitial: pc ? (pc.name.trim().charAt(0) || '') : '',
+      pCode: pc ? (pc.accessCode || '\u2014') : '',
+      pEmail: pc ? (pc.email || '\u2014') : '',
+      pRegistered: pc ? this.fmtDate(pc.registeredAt) : '',
+      pStats,
+      pTx: pTxList.map(x => this.txRow(x, t)),
+      pHasTx: pTxList.length > 0, pNoTx: !!pc && pTxList.length === 0,
+      goEarnHere: () => pc && this.set({ route: 'earn', earn: Object.assign({}, s.earn, { customerId: pc.id }) }),
+      goRedeemHere: () => pc && this.set({ route: 'redeem', redeem: Object.assign({}, s.redeem, { customerId: pc.id }) }),
+
+      regName: s.reg.name, regMobile: s.reg.mobile, regEmail: s.reg.email,
+      onRegName: this.field('reg', 'name'), onRegMobile: this.field('reg', 'mobile'), onRegEmail: this.field('reg', 'email'),
+      regErrName: s.regErrors.name || '', regErrMobile: s.regErrors.mobile || '', regErrEmail: s.regErrors.email || '',
+      doRegister: () => this.register(),
+
+      earnNoCustomers: !hasCustomers,
+      earnPickerOpen: hasCustomers && !ec,
+      earnHasCustomer: !!ec,
+      earnQ: e.q, onEarnQ: this.field('earn', 'q'),
+      earnMatches, earnNoMatch: hasCustomers && earnMatches.length === 0,
+      earnCustName: ec ? ec.name : '', earnCustMobile: ec ? ec.mobile : '',
+      earnCustBalance: ec ? this.fmtNum(ec.balance) + ' ' + t.pts : '',
+      earnClearCustomer: () => this.setState(st => ({ earn: Object.assign({}, st.earn, { customerId: null }) })),
+      earnRef: e.ref, onEarnRef: this.field('earn', 'ref'),
+      earnValue: e.value, onEarnValue: this.field('earn', 'value'),
+      earnBitrix: e.bitrix, onEarnBitrix: this.field('earn', 'bitrix'),
+      earnTrax: e.trax, onEarnTrax: this.field('earn', 'trax'),
+      productOptions,
+      earnErrRef: s.earnErrors.ref || '', earnErrValue: s.earnErrors.value || '',
+      earnErrBitrix: s.earnErrors.bitrix || '', earnErrTrax: s.earnErrors.trax || '',
+      earnPreviewPts: '+' + this.fmtNum(earnPts),
+      earnSubmit: () => this.earnSubmit(),
+      earnConfirmOpen: s.earnOpen, earnSummary,
+      earnApply: () => this.earnApply(),
+      earnCancel: () => this.setState({ earnOpen: false }),
+
+      redeemNoCustomers: !hasCustomers,
+      redeemPickerOpen: hasCustomers && !rc,
+      redeemHasCustomer: !!rc,
+      redeemQ: r.q, onRedeemQ: this.field('redeem', 'q'),
+      redeemMatches, redeemNoMatch: hasCustomers && redeemMatches.length === 0,
+      redeemCustName: rc ? rc.name : '', redeemCustMobile: rc ? rc.mobile : '',
+      redeemCustBalance: rc ? this.fmtNum(rc.balance) + ' ' + t.pts : '',
+      redeemClearCustomer: () => this.setState(st => ({ redeem: Object.assign({}, st.redeem, { customerId: null }) })),
+      redeemPoints: r.points, onRedeemPoints: this.field('redeem', 'points'),
+      redeemBitrix: r.bitrix, onRedeemBitrix: this.field('redeem', 'bitrix'),
+      redeemTrax: r.trax, onRedeemTrax: this.field('redeem', 'trax'),
+      redeemErrPoints: s.redeemErrors.points || '',
+      redeemErrBitrix: s.redeemErrors.bitrix || '', redeemErrTrax: s.redeemErrors.trax || '',
+      redeemBalanceBig: rc ? this.fmtNum(rc.balance) : '\u2014',
+      redeemSubmit: () => this.redeemSubmit(),
+      redeemConfirmOpen: s.redeemOpen, redeemSummary,
+      redeemApply: () => this.redeemApply(),
+      redeemCancel: () => this.setState({ redeemOpen: false }),
+
+      stop: ev => ev.stopPropagation(),
+      toastMsg: s.toast ? s.toast.msg : ''
+    };
+  }
+}
+</script>
+</body>
+</html>
